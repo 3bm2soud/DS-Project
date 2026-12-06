@@ -1,4 +1,4 @@
-# 🏠 House Price Analysis & Prediction
+# 🏠 House Price Analysis & Predictio
 
 A Data Science project built in **R** to analyze, clean, visualize, and model housing market data (`House Price.csv`).
 
