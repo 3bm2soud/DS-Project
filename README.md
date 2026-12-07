@@ -1,3 +1,4 @@
+
 # 🏠 House Price Analysis & Prediction
 
 A Data Science project built in **R** to analyze, clean, visualize, and model housing market data (`House Price.csv`).
@@ -16,6 +17,21 @@ A Data Science project built in **R** to analyze, clean, visualize, and model ho
 
 ---
 
+## 📁 Project Structure
+
+```text
+DS-Project/
+│
+├── main.R
+│
+├── scripts/
+│   └── 01_data_understanding.R
+│
+└── README.md
+```
+
+---
+
 ## 🚀 How to Run the Project
 
 1. **Clone the repository in RStudio:**
@@ -24,8 +40,10 @@ A Data Science project built in **R** to analyze, clean, visualize, and model ho
      ```text
      https://github.com/3bm2soud/DS-Project.git
      ```
+
 2. **Run the Code:**
-   - Open `DS Project.R` and run the script.
+   - Open `main.R` and run the script.
+   - The `main.R` file automatically runs the project scripts from the `scripts/` folder.
    - **Dataset Access:** No manual CSV download or local file path adjustment is required—the script automatically fetches `House Price.csv` directly from Google Drive upon execution.
 
 ---
@@ -35,7 +53,7 @@ A Data Science project built in **R** to analyze, clean, visualize, and model ho
 1. **Before writing any code:**
    - Open the **Git** tab in RStudio (top-right pane) and click **Pull** (blue down-arrow) to download the latest changes made by other team members.
 2. **Write & Save your code:**
-   - Make your edits in your assigned script/module and press **`Ctrl + S`** (or click the **Save** icon) so your file appears in the **Git** tab.
+   - Make your edits in your assigned script/module inside the `scripts/` folder and press **`Ctrl + S`** (or click the **Save** icon) so your file appears in the **Git** tab.
 3. **Commit your changes (Save locally):**
    - In the **Git** tab, check the box under **Staged** next to the files you modified.
    - Click **Commit**, write a short message describing what you did (e.g., `"Added data cleaning code"`), and click **Commit**.
