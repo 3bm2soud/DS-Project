@@ -13,7 +13,7 @@ A Data Science project built in **R** to analyze, clean, visualize, and model ho
 - **3bkader** — `visualization-2`
 - **Bavly** — `kmeans`
 - **B.Hesham** — `decision-tree / apriori`
-- **B.Mabrouk** — `GUI`
+- **B.Mabrouk** — `GUI
 
 ---
 
