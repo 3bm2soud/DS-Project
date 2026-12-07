@@ -25,7 +25,8 @@ DS-Project/
 ├── main.R
 │
 ├── scripts/
-│   └── 01_data_understanding.R
+│   ├── 01_data_understanding.R
+│   └── 02_data_cleaning.R
 │
 └── README.md
 ```
