@@ -1,63 +1,121 @@
+# Data Understanding
 
+# 1. Load the dataset
 url <- "https://drive.google.com/uc?export=download&id=1KsDIRTqggps1WO96gpsISlaHKGBzR_wm"
-df <- read.csv(url)
-head(df)
+df_raw <- read.csv(url)
 
-# 1. عرض هيكل البيانات وأنواع الأعمدة (أرقام، نصوص، إلخ)
-str(df)
+# 2. Check dataset dimensions
+print("DATASET DIMENSIONS")
+print(dim(df_raw))
 
-# 2. ملخص إحصائي لكل عمود (أقل قيمة، أكبر قيمة، المتوسط، الوسيط، والقيم المفقودة)
-summary(df)
+# 3. Check column names and data types
+print("COLUMN NAMES")
+print(names(df_raw))
 
-# 3. التأكد من وجود قيم مفقودة (NA) أو صفوف مكررة
-colSums(is.na(df))
-sum(duplicated(df))
+print("DATA STRUCTURE")
+str(df_raw)
 
-# دالة لاكتشاف القيم الشاذة باستخدام قاعدة (1.5 * IQR)
-find_outliers <- function(x) {
-  Q1 <- quantile(x, 0.25, na.rm = TRUE)
-  Q3 <- quantile(x, 0.75, na.rm = TRUE)
-  IQR_val <- Q3 - Q1
-  
-  lower_bound <- Q1 - 1.5 * IQR_val
-  upper_bound <- Q3 + 1.5 * IQR_val
-  
-  return(x[x < lower_bound | x > upper_bound])
+# 4. Statistical summary
+print("STATISTICAL SUMMARY")
+print(summary(df_raw))
+
+# 5. Check missing values (NA)
+print("MISSING VALUES (NA)")
+total_na <- sum(is.na(df_raw))
+print(paste("Total NA:", total_na))
+
+for (column in names(df_raw)) {
+  print(paste(column, "NA count:", sum(is.na(df_raw[[column]]))))
 }
 
-# تطبيق الدالة على كل الأعمدة الرقمية في الجدول
-outliers_list <- lapply(df, find_outliers)
+# 6. Check duplicate rows
+print("DUPLICATE ROWS")
+duplicate_rows <- which(duplicated(df_raw))
+print(duplicate_rows)
 
-# 1. عرض عدد القيم الشاذة في كل عمود
-sapply(outliers_list, length)
+# 7. Detect outliers
+print("OUTLIER DETECTION")
 
-# 2. عرض القيم الشاذة نفسها (مثلاً لعمود السعر أو مساحة الأرض)
-outliers_list$Price
-outliers_list$Land_Area
+outlier_counts <- c(
+  Price = length(boxplot(df_raw$Price, plot = FALSE)$out),
+  Bedrooms = length(boxplot(df_raw$Bedrooms, plot = FALSE)$out),
+  Bathrooms = length(boxplot(df_raw$Bathrooms, plot = FALSE)$out),
+  Living_Area = length(boxplot(df_raw$Living_Area, plot = FALSE)$out),
+  Land_Area = length(boxplot(df_raw$Land_Area, plot = FALSE)$out),
+  Floors = length(boxplot(df_raw$Floors, plot = FALSE)$out),
+  Condition = length(boxplot(df_raw$Condition, plot = FALSE)$out),
+  Year_Built = length(boxplot(df_raw$Year_Built, plot = FALSE)$out)
+)
 
-# تقسيم شاشة الرسم لـ 2 صف × 4 أعمدة لعرض الـ 8 متغيرات مرة واحدة
+print(outlier_counts)
+
+# 8. Check unusual values
+print("UNUSUAL VALUES")
+
+# Check properties with zero bedrooms
+zero_bedrooms_rows <- which(df_raw$Bedrooms == 0)
+print("Number of Properties with Zero Bedrooms:")
+print(length(zero_bedrooms_rows))
+print("Row indices with Zero Bedrooms:")
+print(zero_bedrooms_rows)
+
+# Check properties with zero bathrooms
+zero_bathrooms_rows <- which(df_raw$Bathrooms == 0)
+print("Number of Properties with Zero Bathrooms:")
+print(length(zero_bathrooms_rows))
+print("Row indices with Zero Bathrooms:")
+print(zero_bathrooms_rows)
+
+# Check fractional bathroom values
+fractional_bathrooms <- df_raw$Bathrooms[
+  !is.na(df_raw$Bathrooms) & (df_raw$Bathrooms != as.integer(df_raw$Bathrooms))
+]
+print("Number of Fractional Bathroom Values:")
+print(length(fractional_bathrooms))
+print("Distinct Fractional Bathroom Values:")
+print(table(fractional_bathrooms))
+
+# Check fractional floor values
+fractional_floors <- df_raw$Floors[
+  !is.na(df_raw$Floors) & (df_raw$Floors != as.integer(df_raw$Floors))
+]
+print("Number of Fractional Floor Values:")
+print(length(fractional_floors))
+print("Distinct Fractional Floor Values:")
+print(table(fractional_floors))
+
+# 9. Area Relationship Check
+print("AREA RELATIONSHIP CHECK")
+
+living_gt_land_rows <- which(df_raw$Living_Area > df_raw$Land_Area)
+print("Number of Properties where Living Area > Land Area:")
+print(length(living_gt_land_rows))
+print("Row indices where Living Area > Land Area:")
+print(living_gt_land_rows)
+
+# 10. Frequency distribution of discrete variables
+print("CONDITION DISTRIBUTION")
+print(table(df_raw$Condition))
+
+print("FLOORS DISTRIBUTION")
+print(table(df_raw$Floors))
+
+print("BEDROOMS DISTRIBUTION")
+print(table(df_raw$Bedrooms))
+
+print("BATHROOMS DISTRIBUTION")
+print(table(df_raw$Bathrooms))
+
+# 11. Visualize numerical variables using boxplots
 par(mfrow = c(2, 4))
 
-for (col_name in names(df)) {
-  boxplot(df[[col_name]], main = col_name, col = "lightblue", border = "darkblue")
+for (column in names(df_raw)) {
+  boxplot(
+    df_raw[[column]],
+    main = column,
+    col = "lightblue",
+    border = "darkblue"
+  )
 }
 
-# إرجاع إعدادات شاشة الرسم للوضع الطبيعي
 par(mfrow = c(1, 1))
-
-# استخراج حدود عمود Price
-Q1 <- quantile(df$Price, 0.25)
-Q3 <- quantile(df$Price, 0.75)
-IQR_price <- Q3 - Q1
-
-# عرض الصفوف الكاملة للبيوت اللي سعرها شاذ
-outlier_rows <- subset(df, Price < (Q1 - 1.5 * IQR_price) | Price > (Q3 + 1.5 * IQR_price))
-print(outlier_rows)
-
-
-
-# بيعرض العدد الفعلي للصفوف والأعمدة اللي R شغال عليها
-dim(df)
-
-# يفتحلك الجدول كله في تبويب منفصل زي الإكسيل
-View(df)
