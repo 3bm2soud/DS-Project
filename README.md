@@ -41,7 +41,7 @@ DS-Project/
 
 ## 🚀 How to Run the Project
 
-Explanatory video :
+• Explanatory video :
 https://drive.google.com/file/d/1Zp3Ha5Bus-MvrQ7oJ-RfAbycCbdCNLxi/view?usp=drive_link
 
 1. **Clone the repository in RStudio:**
