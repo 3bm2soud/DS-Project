@@ -29,10 +29,10 @@ DS-Project/
 │   ├── 01_data_understanding.R
 │   ├── 02_data_cleaning.R
 │   ├── 03_visualization_1.R
-│   ├── 04_visualization_2.R
-│   ├── 05_kmeans.R
-│   ├── 06_decision_tree_apriori.R
-│   └── 07_GUI.R
+│   ├── 03_visualization_2.R
+│   ├── 04_kmeans.R
+│   ├── 05_decision_tree_apriori.R
+│   └── 06_GUI.R
 │
 └── README.md
 ```
