@@ -2,6 +2,7 @@
 # 🏠 House Price Analysis & Prediction
 
 A Data Science project built in **R** to analyze, clean, visualize, and model housing market data (`House Price.csv`).
+https://drive.google.com/drive/folders/1izlCvIfl1rZWMi2FCiLu6SkSmYrUiOuY?usp=drive_link
 
 ---
 
@@ -25,7 +26,13 @@ DS-Project/
 ├── main.R
 │
 ├── scripts/
-│   └── 01_data_understanding.R
+│   ├── 01_data_understanding.R
+│   ├── 02_data_cleaning.R
+│   ├── 03_visualization_1.R
+│   ├── 04_visualization_2.R
+│   ├── 05_kmeans.R
+│   ├── 06_decision_tree_apriori.R
+│   └── 07_GUI.R
 │
 └── README.md
 ```
@@ -33,6 +40,9 @@ DS-Project/
 ---
 
 ## 🚀 How to Run the Project
+
+• Explanatory video :
+https://drive.google.com/file/d/1Zp3Ha5Bus-MvrQ7oJ-RfAbycCbdCNLxi/view?usp=drive_link
 
 1. **Clone the repository in RStudio:**
    - Open **RStudio** and go to **File > New Project > Version Control > Git**.
