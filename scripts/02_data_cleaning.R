@@ -27,3 +27,5 @@ colSums(dd==0)
 
 # 6. save final cleaned data
 df_clean <- dd
+df_clean
+#write.csv(df_clean, "dataCleaned.csv", row.names = FALSE)
