@@ -6,36 +6,50 @@
 library(ggplot2)
 
 #import cleaned data
-url<- "https://raw.githubusercontent.com/3bm2soud/DS-Project/refs/heads/main/dataCleaned.csv"
-df<-read.csv(url)
 
-# Question1:price Distribution----
-hist(df$Price,
-     breaks=40,
-     col="black",
-     border="orange",
-     main="Distribution of House Price",
-     xlab="Price",
-     ylab="Number of Houses")
+url <- "https://raw.githubusercontent.com/3bm2soud/DS-Project/refs/heads/main/dataCleaned.csv"
+df <- read.csv(url)
 
-#find the most frequent price rang (the tallest bar in the histogram)
-h<-hist(df$ Price, breaks=40,plot=FALSE)
-i<-which.max(h$counts)
-h$breaks[i]
-h$breaks[i+1]
-h$counts[i]
+# Question 1: Price distribution
+plot_price_distribution<- function() {
+  hist(
+    df$Price,
+    breaks = 40,
+    col = "black",
+    border = "orange",
+    main = "Distribution of House Price",
+    xlab = "Price",
+    ylab = "Number of Houses"
+  )
+}
 
-#Result:the most frequent price range is 200,000 to 400,000 with 2984 houses.
+# Most frequent price range
+get_price_range <- function() {
+  h <- hist(df$Price, breaks = 40, plot = FALSE)
+  i <- which.max(h$counts)
+  
+  data.frame(
+    Lower_Bound = h$breaks[i],
+    Upper_Bound = h$breaks[i + 1],
+    Houses = h$counts[i]
+  )
+}
+#Result:the most frequent price range is 200,000 to 400,000 with 2886 houses.
 
 
-#Question2:living area vs. price
-plot(
-  df$Living_Area, df$Price,
-  col="blue",
-  main="Living Area vs. House Price",
-  xlab=("Living Area"),
-  ylab=("Price"))
+# Question 2: Living area vs. price
+plot_living_area <- function() {
+  plot(
+    df$Living_Area,
+    df$Price,
+    col = "#27836ACC",
+    main = "Living Area vs. House Price",
+    xlab = "Living Area",
+    ylab = "Price"
+  )
+}
 
-#this is the positive 
-
-#trend:larger properties generally command higher pric
+#Calling functions to present plots
+plot_price_distribution()
+get_price_range()
+plot_living_area()
