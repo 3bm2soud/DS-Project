@@ -3,6 +3,9 @@
 # Input: df_clean (from 02_data_cleaning.R)
 # Output: km, df_clustered and cluster plots
 
+# Load cleaned data
+url <- "https://raw.githubusercontent.com/3bm2soud/DS-Project/refs/heads/main/dataCleaned.csv"
+df_clean <- read.csv(url)
 
 # Select variables for clustering (excluding Price)
 vars <- c("Bedrooms", "Bathrooms", "Living_Area",

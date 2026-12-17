@@ -28,4 +28,9 @@ colSums(dd==0)
 # 6. save final cleaned data
 df_clean <- dd
 df_clean
+
+# Official cleaned dataset is stored on GitHub.
+# Other scripts should use this URL to load the cleaned data.
 #write.csv(df_clean, "dataCleaned.csv", row.names = FALSE)
+
+url <- "https://raw.githubusercontent.com/3bm2soud/DS-Project/refs/heads/main/dataCleaned.csv"
