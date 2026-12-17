@@ -24,6 +24,7 @@ https://drive.google.com/drive/folders/1izlCvIfl1rZWMi2FCiLu6SkSmYrUiOuY?usp=dri
 DS-Project/
 │
 ├── main.R
+|
 │
 ├── scripts/
 │   ├── 01_data_understanding.R
