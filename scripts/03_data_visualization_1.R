@@ -66,3 +66,4 @@ price_bathrooms<-function(){
 plot_price_distribution()
 get_price_range()
 plot_living_area()
+price_bathrooms()
