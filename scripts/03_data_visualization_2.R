@@ -95,7 +95,6 @@ plot(
 
 }
 
-
 #Result:living areas,bathrooms have the strongest relationships between houses prices
 # these are useful for price predicting
 
@@ -117,8 +116,11 @@ price_construction<-function(){
   #outliers needed
   )
 }
+
 #Result:median price is slightly higher in 1900:1928 and 1999+  compared to the middle period 
 # Construction period has limited effect on price
+
+#Calling functions to present plots
 plot_price_bedroom()
 plot_price_condition()
 plot_all()

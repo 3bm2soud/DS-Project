@@ -1,14 +1,11 @@
 # Data Visualization - Part 1
 
 # Input: df_clean (from 02_data_cleaning.R)
+url <- "https://raw.githubusercontent.com/3bm2soud/DS-Project/refs/heads/main/dataCleaned.csv"
+df <- read.csv(url)
 # Output: Exploratory plots & insights
 
 library(ggplot2)
-
-#import cleaned data
-
-url <- "https://raw.githubusercontent.com/3bm2soud/DS-Project/refs/heads/main/dataCleaned.csv"
-df <- read.csv(url)
 
 #turns off the scientific notation
 options(scipen = 999)
@@ -62,6 +59,7 @@ price_bathrooms<-function(){
     xlab = "Bathrooms",
     ylab = "Price")
 }
+
 #Calling functions to present plots
 plot_price_distribution()
 get_price_range()
