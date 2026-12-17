@@ -13,7 +13,7 @@ https://drive.google.com/drive/folders/1izlCvIfl1rZWMi2FCiLu6SkSmYrUiOuY?usp=dri
 - **3bsttar** — `visualization-1`
 - **3bkader** — `visualization-2`
 - **Bavly** — `kmeans`
-- **B.Hesham** — `decision-tree / apriori`
+- **B.Hesham** — `decision-tree`
 - **B.Mabrouk** — `GUI`
 
 ---
@@ -29,10 +29,14 @@ DS-Project/
 │   ├── 01_data_understanding.R
 │   ├── 02_data_cleaning.R
 │   ├── 03_data_visualization_1.R
-│   ├── 03_data_visualization_2.R
-│   ├── 04_K_means.R
-│   ├── 05_decision_tree_apriori.R
-│   └── 06_GUI.R
+│   ├── 04_data_visualization_2.R
+│   ├── 05_K_means.R
+│   └── 06_decision_tree.R
+│
+├── GUI/
+│    ├── app.R
+│    └── www/
+│        └── style.css   
 │
 └── README.md
 ```

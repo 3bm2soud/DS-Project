@@ -1,11 +1,13 @@
 library(shiny)
 library(ggplot2)
+library(rpart)
+library(rpart.plot)
 
 # 1. IMPORT SCRIPTS
 
 source_files <- c(
   "../scripts/03_data_visualization_1.R",
-  "../scripts/visualization2.R",
+  "../scripts/03_data_visualization_2.R",
   "../scripts/kmeans.R",
   "../scripts/apriori.R"
 )
@@ -46,12 +48,12 @@ ui <- navbarPage(
   
   
   # ----------------------------------------
-  # PAGE 1 - VISUALIZATION 1
+  # PAGE 1 - VISUALIZATION
   # ----------------------------------------
   
   tabPanel(
     
-    title = "Visualization 1",
+    title = "Visualization",
     
     div(
       class = "hero",
@@ -85,43 +87,82 @@ ui <- navbarPage(
       h4("Most Frequent Price Range"),
       h3(tableOutput("price_range")),
       textOutput("house_count")
-    )
-    
-  ),
-  
-  
-  # ----------------------------------------
-  # PAGE 2 - VISUALIZATION 2
-  # ----------------------------------------
-  
-  tabPanel(
-    
-    title = "Visualization 2",
-    
-    div(
-      class = "hero",
-      div(
-        h1("Additional Visualizations"),
-        p("Discover further patterns and relationships in the housing dataset.")
-      )
     ),
-    
-    h2(class = "section-title", "Data Exploration"),
     
     div(
       class = "charts",
       
       div(
         class = "chart-card",
-        h4("Visualization 2 - Plot 1"),
-        plotOutput("viz2_plot1", height = "300px")
+        h4("Price By Bedrooms"),
+        plotOutput("price_bedroom", height = "300px")
       ),
       
       div(
         class = "chart-card",
-        h4("Visualization 2 - Plot 2"),
-        plotOutput("viz2_plot2", height = "300px")
+        h4("Price By Condition"),
+        plotOutput("price_condition", height = "300px")
       )
+      
+    ),
+    
+    div(
+      class ="insight-card",
+      h4("Property Features & House Prices"),
+      h3("House prices show a stronger relationship with bedroom and bathroom count
+         than with property condition and period of construction.")
+    ),
+    
+    div(
+      class = "charts",
+      
+      div(
+        class = "chart-card",
+        h4("Price By Bathrooms"),
+        plotOutput("price_bathrooms", height = "300px")
+      ),
+      
+      div(
+        class = "chart-card",
+        h4("Price By Construction Period"),
+        plotOutput("price_construction", height = "300px")
+      )
+      
+    ),
+    
+  ),
+  
+  
+  
+  
+  # ----------------------------------------
+  # PAGE 2 - Data Overview
+  # ----------------------------------------
+  
+  tabPanel(
+    
+    title = "Data Overview",
+    
+    div(
+      class = "hero",
+      div(
+        h1("A Complete Picture of the Housing Market"),
+        p("Get a summarized view of the key visualizations,
+          bringing together the main patterns, trends,
+          and distributions observed across the housing dataset in one place.")
+      )
+    ),
+    
+    h2(class = "section-title", "Data Exploration"),
+    
+    div(
+      class = "visualization-layout",
+      
+      div(
+        class = "chart-card",
+        h4("Data Overview"),
+        plotOutput("plot_all", height = "1200px")
+      ),
       
     )
     
@@ -171,39 +212,112 @@ ui <- navbarPage(
   # PAGE 4 - Decision Tree
   # ----------------------------------------
   
+  
   tabPanel(
-    
-    title = "Decision Tree",
+    "Decision Tree",
     
     div(
       class = "hero",
       div(
-        h1("Decision Tree"),
-        p("Discover relationships between property characteristics.")
+        h1("Decision Tree Analysis"),
+        p("Explore how property characteristics are used to classify houses
+          into different price categories.")
       )
     ),
     
-    h2(class = "section-title", "Decision Tree"),
+    # 01 - PRICE CLASSIFICATION
+    h2(class = "section-title", "Price Classification"),
+    
+    div(
+      class = "charts",
+      
+      div(
+        class = "chart-card",
+        h4("House Price Distribution"),
+        plotOutput("tree_price_distribution", height = "300px")
+      ),
+      
+      div(
+        class = "chart-card",
+        h4("Number of Houses in Each Price Class"),
+        plotOutput("tree_price_classes", height = "300px")
+      )
+    ),
+    
+    div(
+      class = "charts",
+      
+      div(
+        class = "chart-card",
+        h4("House Price Distribution"),
+        plotOutput("tree_price_distribution", height = "300px")
+      ),
+      
+      div(
+        class = "chart-card",
+        h4("Number of Houses in Each Price Class"),
+        plotOutput("tree_price_classes", height = "300px")
+      )
+    ),
+    
+    div(
+      class = "insight-card",
+      h4("Price Classification"),
+      h3("Houses are grouped into three categories according to their market value."),
+      p("Low: Up to 325,000 | Medium: 325,000–850,000 | High: Above 850,000")
+    ),
+    
+    # 02 - DECISION TREE
+    h2(class = "section-title", "Decision Tree Model"),
     
     div(
       class = "chart-card",
+      h4("Decision Tree for Price Class"),
+      plotOutput("decision_tree_plot", height = "650px")
+    ),
+    
+    # 03 - MODEL EVALUATION
+    h2(class = "section-title", "Model Evaluation"),
+    
+    div(
+      class = "charts",
       
-      h4("Frequent Itemsets"),
+      div(
+        class = "chart-card",
+        h4("Test Accuracy"),
+        h2(class = "metric-value", textOutput("tree_accuracy"))
+      ),
       
-      tableOutput("apriori_itemsets")
+      div(
+        class = "chart-card",
+        h4("Baseline Accuracy"),
+        h2(class = "metric-value", textOutput("tree_baseline"))
+      )
+    ),
+    
+    div(
+      class = "charts",
       
+      div(
+        class = "chart-card",
+        h4("Confusion Matrix"),
+        tableOutput("tree_confusion_matrix")
+      ),
+      
+      div(
+        class = "chart-card",
+        h4("Correct Predictions per Class (Recall)"),
+        tableOutput("tree_recall")
+      )
     ),
     
     div(
       class = "chart-card",
-      
-      h4("Generated Association Rules"),
-      
-      tableOutput("apriori_rules")
-      
+      h4("Variable Importance"),
+      plotOutput("tree_variable_importance", height = "400px")
     )
-    
   ),
+  
   # ----------------------------------------
   # App-Footer
   # ----------------------------------------
@@ -356,22 +470,43 @@ server <- function(input, output, session) {
   })
   
   
+  output$price_bedroom <- renderPlot({
+    
+    plot_price_bedroom()
+    
+  })
+  
+  output$price_condition <- renderPlot({
+    
+    plot_price_condition()
+    
+  })
+  
+  output$price_construction <- renderPlot({
+    
+    price_construction()
+    
+  })
+  
+  output$price_bathrooms <- renderPlot({
+    
+    price_bathrooms()
+    
+  })
+  
+  
   # ----------------------------------------
   # PAGE 2 - VISUALIZATION 2
   # ----------------------------------------
   
-  output$viz2_plot1 <- renderPlot({
-    
-    run_plot("plot_visualization2_1")
-    
-  })
+ 
   
   
-  output$viz2_plot2 <- renderPlot({
+  output$plot_all <- renderPlot({
     
-    run_plot("plot_visualization2_2")
+    plot_all()
     
-  })
+  }, height = 1200)
   
   
   # ----------------------------------------

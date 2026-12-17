@@ -54,7 +54,27 @@
 
       /* CARDS */
 
-      .chart-card,
+      .chart-card {
+        background: white;
+        border: 1px solid #E3E8E4;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 18px;
+        box-shadow: 0 3px 14px #18252212;
+        align-self: start;
+        width: 100%;
+
+      }
+      .small-card {
+        background: white;
+        border: 1px solid #E3E8E4;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 18px;
+        box-shadow: 0 3px 14px #18252212;
+        max-width: 75%;
+        margin: 25px auto;
+      }
       .panel,
       .insight-card {
         background: white;
@@ -74,6 +94,26 @@
       .insight-card {
         background: #DCE9E2;
         border-color: #B9D4C5;
+      }
+
+      /* VISUALIZATION 2 */
+
+      .visualization-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .visualization-layout .chart-card {
+        width: 100%;
+        align-self: center;
+      }
+
+      .visualization-layout .small-card {
+        width: 75%;
+        max-width: 75%;
+        align-self: center;
+        margin: 0;
       }
 
       /* INPUTS */
@@ -105,6 +145,13 @@
         .charts {
           grid-template-columns: 1fr;
         }
+      }
+
+      .metric-value {
+        color: #27836A;
+        font-size: 32px;
+        font-weight: 750;
+        margin-top: 15px;
       }
       
       
