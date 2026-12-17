@@ -2,6 +2,7 @@
 # 🏠 House Price Analysis & Prediction
 
 A Data Science project built in **R** to analyze, clean, visualize, and model housing market data (`House Price.csv`).
+https://drive.google.com/drive/folders/1izlCvIfl1rZWMi2FCiLu6SkSmYrUiOuY?usp=drive_link
 
 ---
 
@@ -11,8 +12,8 @@ A Data Science project built in **R** to analyze, clean, visualize, and model ho
 - **Giovanni** — `data-cleaning`
 - **3bsttar** — `visualization-1`
 - **3bkader** — `visualization-2`
-- **Bavly** — `kmeans`
-- **B.Hesham** — `decision-tree / apriori`
+- **Bavly** — `k-means`
+- **B.Hesham** — `decision-tree`
 - **B.Mabrouk** — `GUI`
 
 ---
@@ -23,16 +24,29 @@ A Data Science project built in **R** to analyze, clean, visualize, and model ho
 DS-Project/
 │
 ├── main.R
+|
 │
 ├── scripts/
-│   └── 01_data_understanding.R
-│
+│   ├── 01_data_understanding.R
+│   ├── 02_data_cleaning.R
+│   ├── 03_data_visualization_1.R
+│   ├── 03_data_visualization_2.R
+│   ├── 04_K_means.R
+│   ├── 05_decision_tree.R
+│   
+├── GUI/
+|   ├── app.R
+|
+|
 └── README.md
 ```
 
 ---
 
 ## 🚀 How to Run the Project
+
+• Explanatory video :
+https://drive.google.com/file/d/1Zp3Ha5Bus-MvrQ7oJ-RfAbycCbdCNLxi/view?usp=drive_link
 
 1. **Clone the repository in RStudio:**
    - Open **RStudio** and go to **File > New Project > Version Control > Git**.
