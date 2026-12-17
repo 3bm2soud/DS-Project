@@ -12,8 +12,11 @@ vars <- c("Price", "Bedrooms", "Bathrooms",
           "Living_Area", "Condition", "Land_Area",
           "Floors", "Year_Built")
 
+#Check the important variables that influence Price
+round(cor(df_clean[,vars])) [,"Price"]
+
 # Remove unnecessary Values based on the value importance
-vars <- vars[-c(5,6,8)]
+vars <- vars[-c(2,5,6,7,8)]
 
 # Remove rows with missing values
 df_kmeans <- na.omit(df_clean[, vars])
@@ -40,15 +43,18 @@ print(km$centers)
 df_clustered <- df_kmeans
 df_clustered$Cluster <- km$cluster
 
-# Visualize clusters using Living Area and Price
-plot(df_kmeans$Living_Area, df_kmeans$Price,
-     col = km$cluster, pch = 20,
-     xlab = "Living Area", ylab = "Price",
-     main = "House Clusters (K = 3)")
+# Visualize clusters using a 3D scatter plot
+library(plotly)
 
-legend("topleft",
-       legend = paste("Cluster", 1:3),
-       col = 1:3, pch = 20)
+plot_ly(
+  data = df_clustered,
+  x = ~Price,
+  y = ~Bathrooms,
+  z = ~Living_Area,
+  color = ~factor(Cluster),
+  type = "scatter3d",
+  mode = "markers"
+)
 
 # Practical Applications:
 # These groups can help real estate companies
