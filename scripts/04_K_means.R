@@ -1,3 +1,4 @@
+library(plotly)
 # K-Means Clustering
 
 # Input: Cleaned dataset from GitHub
@@ -11,8 +12,9 @@ df_clean <- read.csv(url)
 vars <- c("Price", "Bedrooms", "Bathrooms",
           "Living_Area", "Condition", "Land_Area",
           "Floors", "Year_Built")
+round(cor(df_clean[,vars])[,"Price"])
 
-# Remove unnecessary Values based on the value importance
+# Remove unnecessary Values based on the variable importance
 vars <- vars[-c(5,6,8)]
 
 # Remove rows with missing values

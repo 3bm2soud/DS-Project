@@ -2,6 +2,7 @@ library(shiny)
 library(ggplot2)
 library(rpart)
 library(rpart.plot)
+library(plotly)
 
 # 1. IMPORT SCRIPTS
 
