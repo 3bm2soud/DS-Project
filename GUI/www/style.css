@@ -116,7 +116,26 @@
         margin: 0;
       }
 
+
+      .shiny-table-output {
+        display: block;
+        background: #DCE9E2;
+        border-radius: 10px;
+        padding: 12px;
+      }
+        /* .shiny-table-output table,
+        .shiny-table-output thead,
+        .shiny-table-output tbody,
+        .shiny-table-output tr,
+        .shiny-table-output th,
+        .shiny-table-output td {
+          background: #DCE9E2 !important;
+          background-color: #DCE9E2 !important;
+        } */
+
        table {
+        /* background: #DCE9E2;
+        border-color: #B9D4C5; */
         width: 100% !important;
         min-width: 100% !important;
         table-layout: fixed;

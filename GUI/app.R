@@ -9,7 +9,7 @@ library(plotly)
 source_files <- c(
   "../scripts/03_data_visualization_1.R",
   "../scripts/03_data_visualization_2.R",
-  "../scripts/kmeans.R",
+  "../scripts/04_K_means.R",
   "../scripts/05_decision_tree.R"
 )
 
@@ -193,7 +193,7 @@ ui <- navbarPage(
       
       h4("Cluster Visualization"),
       
-      plotOutput("kmeans_plot", height = "400px")
+      plotlyOutput("kmeans_plot", height = "600px")
       
     ),
     
@@ -514,16 +514,16 @@ server <- function(input, output, session) {
   # PAGE 3 - K-MEANS
   # ----------------------------------------
   
-  output$kmeans_plot <- renderPlot({
+  output$kmeans_plot <- renderPlotly({
     
-    run_plot("plot_kmeans")
+    kmeans_3dPlot()
     
   })
   
   
   output$kmeans_table <- renderTable({
     
-    get_results("get_kmeans_results")
+    insights_kmeans
     
   })
   
