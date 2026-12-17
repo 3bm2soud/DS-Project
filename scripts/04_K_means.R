@@ -39,6 +39,19 @@ print(km$cluster)
 print(km$size)
 print(km$centers)
 
+#added this data frame to Use it in the insights card in the GUI
+insights_kmeans <- data.frame(
+  Cluster = paste("Cluster", 1:3),
+  Houses = km$size,
+  km$centers
+)
+colnames(insights_kmeans) <- c(
+  "Cluster",
+  "Number of Houses",
+  "Price Center",
+  "Bathrooms Center",
+  "Living Area Center"
+)
 # Add cluster labels to the cleaned data
 df_clustered <- df_kmeans
 df_clustered$Cluster <- km$cluster
@@ -46,7 +59,8 @@ df_clustered$Cluster <- km$cluster
 # Visualize clusters using a 3D scatter plot
 library(plotly)
 
-plot_ly(
+kmeans_3dPlot<-function(){
+  plot_ly(
   data = df_clustered,
   x = ~Price,
   y = ~Bathrooms,
@@ -54,9 +68,11 @@ plot_ly(
   color = ~factor(Cluster),
   type = "scatter3d",
   mode = "markers"
-)
-
+  )
+}
 # Practical Applications:
 # These groups can help real estate companies
 # understand different types of properties,
 # target suitable customers, and make better pricing decisions.
+kmeans_3dPlot() 
+insights_kmeans
