@@ -1,0 +1,62 @@
+# K-Means Clustering
+
+# Input: Cleaned dataset from GitHub
+# Output: km, df_clustered and cluster plots
+
+# Load cleaned data
+url <- "https://raw.githubusercontent.com/3bm2soud/DS-Project/refs/heads/main/dataCleaned.csv"
+df_clean <- read.csv(url)
+
+# Select variables for clustering
+vars <- c("Price", "Bedrooms", "Bathrooms",
+          "Living_Area", "Condition", "Land_Area",
+          "Floors", "Year_Built")
+
+#Check the important variables that influence Price
+round(cor(df_clean[,vars])) [,"Price"]
+
+# Remove unnecessary Values based on the value importance
+vars <- vars[-c(2,5,6,7,8)]
+
+# Remove rows with missing values
+df_kmeans <- na.omit(df_clean[, vars])
+
+# Scale the selected variables
+x <- scale(df_kmeans[, vars])
+
+# Apply K-Means with 3 clusters
+
+# We chose K = 3 to use the same number of groups
+# as the three price categories in our Decision Tree:
+# Low, Medium, and High.
+# This makes it easier to compare the results of both methods.
+
+set.seed(42)
+km <- kmeans(x, centers = 3, nstart = 25)
+
+# Display results
+print(km$cluster)
+print(km$size)
+print(km$centers)
+
+# Add cluster labels to the cleaned data
+df_clustered <- df_kmeans
+df_clustered$Cluster <- km$cluster
+
+# Visualize clusters using a 3D scatter plot
+library(plotly)
+
+plot_ly(
+  data = df_clustered,
+  x = ~Price,
+  y = ~Bathrooms,
+  z = ~Living_Area,
+  color = ~factor(Cluster),
+  type = "scatter3d",
+  mode = "markers"
+)
+
+# Practical Applications:
+# These groups can help real estate companies
+# understand different types of properties,
+# target suitable customers, and make better pricing decisions.
