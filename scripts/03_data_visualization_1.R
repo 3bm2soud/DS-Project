@@ -58,7 +58,7 @@ price_bathrooms<-function(){
     x=df$Bathrooms,
     y=df$Price,
     main="Bathrooms VS Price",
-    col="yellow",
+    col="#C5A451",
     xlab = "Bathrooms",
     ylab = "Price")
 }

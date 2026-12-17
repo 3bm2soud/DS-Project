@@ -12,7 +12,7 @@ https://drive.google.com/drive/folders/1izlCvIfl1rZWMi2FCiLu6SkSmYrUiOuY?usp=dri
 - **Giovanni** — `data-cleaning`
 - **3bsttar** — `visualization-1`
 - **3bkader** — `visualization-2`
-- **Bavly** — `kmeans`
+- **Bavly** — `k-means`
 - **B.Hesham** — `decision-tree`
 - **B.Mabrouk** — `GUI`
 
@@ -24,6 +24,7 @@ https://drive.google.com/drive/folders/1izlCvIfl1rZWMi2FCiLu6SkSmYrUiOuY?usp=dri
 DS-Project/
 │
 ├── main.R
+|
 │
 ├── scripts/
 │   ├── 01_data_understanding.R
@@ -37,8 +38,7 @@ DS-Project/
 │    ├── app.R
 │    ├──Rplots.pdf # important for the R app to render the plots
 │    └── www/
-│        └── style.css   
-│
+│        └── style.css
 └── README.md
 ```
 

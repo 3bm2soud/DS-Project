@@ -9,7 +9,7 @@ source_files <- c(
   "../scripts/03_data_visualization_1.R",
   "../scripts/03_data_visualization_2.R",
   "../scripts/kmeans.R",
-  "../scripts/apriori.R"
+  "../scripts/05_decision_tree.R"
 )
 
 for (file in source_files) {
@@ -239,8 +239,8 @@ ui <- navbarPage(
       
       div(
         class = "chart-card",
-        h4("Number of Houses in Each Price Class"),
-        plotOutput("tree_price_classes", height = "300px")
+        h4("First Price Cutoffs"),
+        plotOutput("first_cutoff", height = "300px")
       )
     ),
     
@@ -249,8 +249,8 @@ ui <- navbarPage(
       
       div(
         class = "chart-card",
-        h4("House Price Distribution"),
-        plotOutput("tree_price_distribution", height = "300px")
+        h4("Final Price Cutoffs"),
+        plotOutput("final_cutoff", height = "300px")
       ),
       
       div(
@@ -531,18 +531,71 @@ server <- function(input, output, session) {
   # PAGE 4 - Decision Tree
   # ----------------------------------------
   
-  output$apriori_itemsets <- renderTable({
+  output$tree_price_distribution <- renderPlot({
     
-    get_results("get_apriori_itemsets")
+    house_price_distribution()
+    
+  })
+  
+  output$first_cutoff <- renderPlot({
+    
+    house_price_1stCutoff()
+    
+  })
+  
+  output$final_cutoff <- renderPlot({
+    
+    house_price_final_cutoff()
     
   })
   
   
-  output$apriori_rules <- renderTable({
+  output$tree_price_classes <- renderPlot({
     
-    get_results("get_apriori_rules")
+    house_classes()
     
   })
+  
+  output$decision_tree_plot <- renderPlot({
+    
+    dicision_tree()
+    
+  })
+  
+  output$tree_confusion_matrix <- renderTable({
+   
+     as.data.frame.matrix(conf_matrix)
+    
+  },rownames = TRUE)
+  
+  output$tree_accuracy <- renderText({
+    
+    paste0(round(accuracy * 100, 1), "%")
+    
+  })
+  
+  output$tree_baseline <- renderText({
+    
+    paste0(round(baseline * 100, 1), "%")
+    
+  })
+  
+  output$tree_recall <- renderTable({
+    
+    data.frame(
+      Price_Class = names(recall),
+      Recall = paste0(round(recall * 100, 1), "%")
+    )
+    
+  })
+  
+  output$tree_variable_importance <- renderPlot({
+    
+    variable_importance_plot()
+    
+  })
+  
+  
   
 }
 

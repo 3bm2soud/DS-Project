@@ -43,7 +43,7 @@ plot(
   x=df$Living_Area,
   y=df$Price,
   main="Living areas VS Price",
-  col="black",
+  col="#27836ACC",
   xlab = "Living areas"
   ,ylab = "Price")
 
@@ -58,14 +58,14 @@ plot(
 plot(x=df$Floors,
      y=df$Price,
      main="Floors VS Price",
-     col="red",
+     col="#C98262",
      xlab = "Floors",
      ylab = "Price")
 
 plot(x=df$Year_Built,
      y=df$Price,
      main="Year built VS Price",
-     col="green",
+     col="#315C46",
      xlab = "Year built",
      ylab = "Price")
 
@@ -73,7 +73,7 @@ plot(
   x=df$Condition,
   y=df$Price,
   main="Condition VS Price",
-  col="grey",
+  col="#4A90A4",
   xlab = "Condition",
   ylab = "Price")
 
@@ -81,7 +81,7 @@ plot(
   x=df$Bathrooms,
   y=df$Price,
   main="Bathrooms VS Price",
-  col="yellow",
+  col="#C5A451",
   xlab = "Bathrooms",
   ylab = "Price")
 
@@ -89,7 +89,7 @@ plot(
   x=df$Bedrooms,
   y=df$Price,
   main="Bedrooms VS Price",
-  col="orange",
+  col="#8B79C6",
   xlab = "Bedrooms",
   ylab = "Price")
 
@@ -111,7 +111,7 @@ price_construction<-function(){
   boxplot(
   df$Price~period,
   main="Price by Construction period",
-  col="purple",
+  col="#5B9A91",
   xlab = "Construction period",
   ylab = "Price"
   #outliers needed

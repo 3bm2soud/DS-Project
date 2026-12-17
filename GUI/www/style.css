@@ -116,6 +116,26 @@
         margin: 0;
       }
 
+       table {
+        width: 100% !important;
+        min-width: 100% !important;
+        table-layout: fixed;
+      }
+
+       th,
+       td {
+        text-align: center;
+        padding: 12px;
+      }
+      table thead th {
+        text-align: center !important;
+        vertical-align: middle;
+      }
+
+      table tbody td {
+        text-align: center !important;
+      }
+
       /* INPUTS */
 
       .form-control {
