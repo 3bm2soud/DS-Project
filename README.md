@@ -27,18 +27,22 @@ DS-Project/
 |
 │
 ├── scripts/
-│   ├── 01_data_understanding.R
-│   ├── 02_data_cleaning.R
-│   ├── 03_data_visualization_1.R
-│   ├── 03_data_visualization_2.R
-│   ├── 04_K_means.R
-│   └── 05_decision_tree.R
+│    ├── 01_data_understanding.R
+│    ├── 02_data_cleaning.R
+│    ├── 03_data_visualization_1.R
+│    ├── 03_data_visualization_2.R
+│    ├── 04_K_means.R
+│    └── 05_decision_tree.R
+|
 │
 ├── GUI/
 │    ├── app.R
-│    ├──Rplots.pdf # important for the R app to render the plots
+│    ├── Rplots.pdf
+|    |
 │    └── www/
-│        └── style.css
+│         └── style.css
+|
+|
 └── README.md
 ```
 
@@ -74,3 +78,4 @@ https://drive.google.com/file/d/1Zp3Ha5Bus-MvrQ7oJ-RfAbycCbdCNLxi/view?usp=drive
    - Click **Commit**, write a short message describing what you did (e.g., `"Added data cleaning code"`), and click **Commit**.
 4. **Push to GitHub (Upload to the team):**
    - Click **Push** (green up-arrow) in the top-right corner of the Commit window (or in the Git tab) to upload your code so everyone on the team can see it.
+****
