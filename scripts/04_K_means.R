@@ -1,11 +1,10 @@
 # K-Means Clustering
 
 # Input: Cleaned dataset from GitHub
-# Output: km, df_clustered and cluster plots
-
-# Load cleaned data
 url <- "https://raw.githubusercontent.com/3bm2soud/DS-Project/refs/heads/main/dataCleaned.csv"
 df_clean <- read.csv(url)
+# Output: km, df_clustered and cluster plots
+
 
 # Select variables for clustering
 vars <- c("Price", "Bedrooms", "Bathrooms",
@@ -29,7 +28,9 @@ x <- scale(df_kmeans[, vars])
 # We chose K = 3 to use the same number of groups
 # as the three price categories in our Decision Tree:
 # Low, Medium, and High.
-# This makes it easier to compare the results of both methods.
+
+# We selected Price, Bathrooms, and Living_Area
+# based on the correlation analysis and the important variables identified in the Decision Tree.
 
 set.seed(42)
 km <- kmeans(x, centers = 3, nstart = 25)
@@ -39,6 +40,20 @@ print(km$cluster)
 print(km$size)
 print(km$centers)
 
+#added this data frame to Use it in the insights card in the GUI
+insights_kmeans <- data.frame(
+  Cluster = paste("Cluster", 1:3),
+  Houses = km$size,
+  km$centers
+)
+colnames(insights_kmeans) <- c(
+  "Cluster",
+  "Number of Houses",
+  "Price Center",
+  "Bathrooms Center",
+  "Living Area Center"
+)
+
 # Add cluster labels to the cleaned data
 df_clustered <- df_kmeans
 df_clustered$Cluster <- km$cluster
@@ -46,17 +61,22 @@ df_clustered$Cluster <- km$cluster
 # Visualize clusters using a 3D scatter plot
 library(plotly)
 
-plot_ly(
-  data = df_clustered,
-  x = ~Price,
-  y = ~Bathrooms,
-  z = ~Living_Area,
-  color = ~factor(Cluster),
-  type = "scatter3d",
-  mode = "markers"
-)
+kmeans_3dPlot<-function(){
+  plot_ly(
+    data = df_clustered,
+    x = ~Price,
+    y = ~Bathrooms,
+    z = ~Living_Area,
+    color = ~factor(Cluster),
+    type = "scatter3d",
+    mode = "markers"
+  )
+}
 
 # Practical Applications:
-# These groups can help real estate companies
-# understand different types of properties,
+# These groups can help real estate companies understand different types of properties,
 # target suitable customers, and make better pricing decisions.
+
+#Calling functions to present plots
+kmeans_3dPlot() 
+insights_kmeans
