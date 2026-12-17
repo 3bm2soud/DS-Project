@@ -1,11 +1,10 @@
 # K-Means Clustering
 
 # Input: Cleaned dataset from GitHub
-# Output: km, df_clustered and cluster plots
-
-# Load cleaned data
 url <- "https://raw.githubusercontent.com/3bm2soud/DS-Project/refs/heads/main/dataCleaned.csv"
 df_clean <- read.csv(url)
+# Output: km, df_clustered and cluster plots
+
 
 # Select variables for clustering
 vars <- c("Price", "Bedrooms", "Bathrooms",
@@ -29,7 +28,9 @@ x <- scale(df_kmeans[, vars])
 # We chose K = 3 to use the same number of groups
 # as the three price categories in our Decision Tree:
 # Low, Medium, and High.
-# This makes it easier to compare the results of both methods.
+
+# We selected Price, Bathrooms, and Living_Area
+# based on the correlation analysis and the important variables identified in the Decision Tree.
 
 set.seed(42)
 km <- kmeans(x, centers = 3, nstart = 25)
@@ -52,6 +53,7 @@ colnames(insights_kmeans) <- c(
   "Bathrooms Center",
   "Living Area Center"
 )
+
 # Add cluster labels to the cleaned data
 df_clustered <- df_kmeans
 df_clustered$Cluster <- km$cluster
@@ -70,9 +72,11 @@ kmeans_3dPlot<-function(){
   mode = "markers"
   )
 }
+
 # Practical Applications:
-# These groups can help real estate companies
-# understand different types of properties,
+# These groups can help real estate companies understand different types of properties,
 # target suitable customers, and make better pricing decisions.
+
+#Calling functions to present plots
 kmeans_3dPlot() 
 insights_kmeans
