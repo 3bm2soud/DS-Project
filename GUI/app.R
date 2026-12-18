@@ -333,7 +333,7 @@ ui <- navbarPage(
       div(
         class = "footer-brand",
         h3("House Price Analysis"),
-        p("Exploring housing data through visualization, clustering, and Decision Tree.")
+        p("Exploring housing data through visualization,K-means clustering, and Decision Tree.")
       ),
       
       # Branch links
@@ -398,53 +398,6 @@ ui <- navbarPage(
 # ----------------------------------------
 server <- function(input, output, session) {
   
-  
-  # ----------------------------------------
-  # HELPER FUNCTION: RUN A TEAMMATE'S PLOT
-  # ----------------------------------------
-  
-  run_plot <- function(function_name, ...) {
-    
-    fn <- get0(
-      function_name,
-      envir = .GlobalEnv,
-      mode = "function"
-    )
-    
-    validate(
-      need(
-        is.function(fn),
-        paste("Waiting for function:", function_name)
-      )
-    )
-    
-    fn(...)
-    
-  }
-  
-  
-  # ----------------------------------------
-  # HELPER FUNCTION: GET TEAMMATE'S RESULTS
-  # ----------------------------------------
-  
-  get_results <- function(function_name) {
-    
-    fn <- get0(
-      function_name,
-      envir = .GlobalEnv,
-      mode = "function"
-    )
-    
-    validate(
-      need(
-        is.function(fn),
-        paste("Waiting for function:", function_name)
-      )
-    )
-    
-    fn()
-    
-  }
   
   
   # ----------------------------------------
