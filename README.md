@@ -27,18 +27,22 @@ DS-Project/
 |
 │
 ├── scripts/
-│   ├── 01_data_understanding.R
-│   ├── 02_data_cleaning.R
-│   ├── 03_data_visualization_1.R
-│   ├── 03_data_visualization_2.R
-│   ├── 04_K_means.R
-│   └── 05_decision_tree.R
+│    ├── 01_data_understanding.R
+│    ├── 02_data_cleaning.R
+│    ├── 03_data_visualization_1.R
+│    ├── 03_data_visualization_2.R
+│    ├── 04_K_means.R
+│    └── 05_decision_tree.R
+|
 │
 ├── GUI/
 │    ├── app.R
-│    ├──Rplots.pdf # important for the R app to render the plots
+│    ├── Rplots.pdf
+|    |
 │    └── www/
-│        └── style.css
+│         └── style.css
+|
+|
 └── README.md
 ```
 

@@ -156,6 +156,7 @@ par(mar = c(5, 9, 4, 2))
 }
 par(mar = c(5, 4, 4, 2))   # reset margins
 
+#Calling functions to present plots
 house_price_distribution()
 house_price_1stCutoff()
 house_price_final_cutoff()
